@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+:root {
+  --page: #e8ebf1;
+  --ink: #12141b;
+  --mute: #12141b99;
+  --line: #12141b1f;
+  --field: #f6f7fa;
+  --disc: #2f4bf0;
+  --sun: #f2b31b;
+}
+
+:root[data-theme='dark'] {
+  --page: #0e1015;
+  --ink: #eef0f5;
+  --mute: #eef0f599;
+  --line: #eef0f526;
+  --field: #171a21;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-disc: var(--disc);
+  --color-sun: var(--sun);
+}
+
+@theme {
+  --font-display: 'Satoshi', 'Inter', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --font-wide: 'Unbounded', 'Satoshi', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --text-lede: clamp(14px, 1.05vw, 16px);
+  --text-lede--line-height: 1.5;
+  --text-lede--letter-spacing: -0.006em;
+  --text-ui: 12px;
+  --text-ui--letter-spacing: 0.08em;
+  --text-micro: 11px;
+  --text-micro--letter-spacing: 0.1em;
+  --text-wordmark: clamp(15px, 1.35vw, 20px);
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    transition: background-color 0.3s;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .headline {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.84;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+
+  .marker {
+    background: linear-gradient(transparent 52%, var(--sun) 52% 92%, transparent 92%);
+    padding-inline: 0.04em;
+  }
+
+  .stage {
+    margin-top: calc(var(--mega, 80px) * -0.3);
+  }
+
+  @media (min-width: 768px) {
+    .stage {
+      margin-top: calc(var(--mega, 160px) * -0.62);
+    }
+  }
+
+  /* The ring box blends too: being fixed and z-indexed, it would otherwise isolate its pseudo-elements. */
+  .grab-ring {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    pointer-events: none;
+    mix-blend-mode: difference;
+  }
+
+  .grab-ring::before,
+  .grab-ring::after {
+    content: '';
+    position: absolute;
+    border-radius: 9999px;
+    mix-blend-mode: difference;
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.18s,
+      transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .grab-ring::before {
+    left: -17px;
+    top: -17px;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid #fff;
+  }
+
+  .grab-ring::after {
+    left: -3px;
+    top: -3px;
+    width: 6px;
+    height: 6px;
+    background: #fff;
+  }
+
+  .grab-ring[data-on='1']::before,
+  .grab-ring[data-on='1']::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .grab-ring[data-held='1']::before {
+    transform: scale(0.62);
+  }
+
+  .hint {
+    transition:
+      opacity 0.4s,
+      transform 0.4s,
+      translate 0.4s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grab-ring::before,
+    .grab-ring::after,
+    .hint {
+      transition: none;
+    }
+  }
+}
