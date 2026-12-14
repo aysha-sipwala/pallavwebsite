@@ -55,117 +55,69 @@ export const rig = {
 }
 
 /* ---------- Work page ----------
- * Everything below is deliberately factual. Only the "7 years" and the three disciplines come from the bio.
- * Fill in `roles` and `projects` with real details; nothing is invented on your behalf. */
+ * Only the "7 years" and the three original disciplines come from the bio. Nothing else is claimed.
+ * Add real roles to `roles` and a timeline appears. */
 
 export const workIntro = {
   years: 7,
-  lede: 'Seven years of making businesses easier to find: SEO, digital marketing and business development. Not everything starts with a perfect brief, and honestly, that’s usually where it gets interesting.',
+  lede: 'I’ve spent seven years making businesses easier to find, through SEO, digital marketing and business development. I also design and build websites, and work with AI. Not everything starts with a perfect brief, and that’s usually where it gets interesting.',
 }
 
-export type ArtKey = 'seo' | 'click' | 'growth' | 'data'
-
-export const expertise: { title: string; blurb: string; art: ArtKey; color: string; on: string }[] = [
+/** `face` is the expression that pops up next to the skill on hover. */
+export const expertise: { title: string; blurb: string; face: FaceKey }[] = [
   {
     title: 'SEO',
-    blurb: 'Making sure the right people can actually find you. Part detective work, part patience, and a lot of reading what Google is quietly hinting at.',
-    art: 'seo',
-    color: '#2f4bf0',
-    on: '#ffffff',
+    blurb: 'Getting your site in front of people who are already searching for what you do. Technical fixes, content, and keeping up with whatever Google changes next.',
+    face: 'l_up',
   },
   {
     title: 'Digital marketing',
-    blurb: 'Figuring out what makes people click, and why they don’t. Less shouting, more understanding who’s on the other side of the screen.',
-    art: 'click',
-    color: '#f2b31b',
-    on: '#12141b',
+    blurb: 'Working out who you’re talking to, where they spend their time and what makes them click, then testing until it works.',
+    face: 'l_right',
   },
   {
     title: 'Business development',
-    blurb: 'Spotting growth opportunities worth chasing, then having the right conversations to chase them. Yes, there’s networking. There’s also homework.',
-    art: 'growth',
-    color: '#2f4bf0',
-    on: '#ffffff',
+    blurb: 'Finding the opportunities worth going after and starting the right conversations. A lot of it is research before the first message.',
+    face: 'base',
   },
   {
-    title: 'Analytics',
-    blurb: 'Half my browser history is Google Analytics. Numbers are only useful once they tell you what to do next, so that’s the part I care about.',
-    art: 'data',
-    color: '#f2b31b',
-    on: '#12141b',
+    title: 'Website design',
+    blurb: 'Layouts and visuals that look like your business and make it obvious what a visitor should do next.',
+    face: 'l_left',
+  },
+  {
+    title: 'Website development',
+    blurb: 'Building the site so it loads fast, works on a phone and can be found by search engines from day one.',
+    face: 'x_intense',
+  },
+  {
+    title: 'AI',
+    blurb: 'Putting AI tools to work on research, content and repetitive tasks, and being honest about where a person still does it better.',
+    face: 'l_right',
   },
 ]
 
-/** The three hats from the bio. */
-export const hats = [
-  { title: 'SEO', note: 'Decoding algorithms, finding what’s holding a site back, and fixing it.' },
-  { title: 'Digital marketing', note: 'Working out what makes people click, and building around it.' },
-  { title: 'Business development', note: 'Finding growth opportunities and making the first conversation count.' },
-]
-
-export const sideQuest = 'Outside work: travelling, or planning the next trip. Browser history: half Google Analytics, half Google Maps.'
+export const sideQuest = 'Outside work I’m usually travelling, or planning the next trip.'
 
 /** Add real roles here and a timeline appears. Left empty on purpose: no dates or employers are made up. */
 export const roles: { role: string; company: string; period: string; note?: string }[] = []
 
-export type ProjectArt = 'serp' | 'funnel' | 'path'
-
-export type Project = {
-  id: string
-  title: string
-  label: string
-  blurb: string
-  art: ProjectArt
-  /** Real screenshot (path under /public). Replaces the illustration when set. */
-  image?: string
-  href?: string
-  /** Remove this flag once the entry describes real work. */
-  placeholder?: boolean
-}
-
-export const projects: Project[] = [
-  {
-    id: '01',
-    title: 'Your best case study goes here',
-    label: 'SEO',
-    blurb: 'The problem, what I did, what changed. Two honest sentences. Edit this entry in content.ts.',
-    art: 'serp',
-    placeholder: true,
-  },
-  {
-    id: '02',
-    title: 'And a second, because one is a coincidence',
-    label: 'Digital marketing',
-    blurb: 'Same format, different challenge. Add a screenshot and a link if there’s one to show.',
-    art: 'funnel',
-    placeholder: true,
-  },
-  {
-    id: '03',
-    title: 'The one I tell people about at dinner',
-    label: 'Business development',
-    blurb: 'Every portfolio has one. Swap this for the real story behind it.',
-    art: 'path',
-    placeholder: true,
-  },
-]
-
 export const approach = [
   {
-    title: 'Listen first',
-    note: 'Good conversations often lead to great projects. Most of the useful stuff isn’t in the brief anyway.',
+    title: 'Start with the conversation',
+    note: 'Most of what matters isn’t in the brief. I’d rather ask a few awkward questions early than guess.',
   },
   {
-    title: 'Dig in',
-    note: 'Data, search behaviour, what people actually click. The thinking behind the work matters too.',
+    title: 'Look at what’s already there',
+    note: 'Search data, the site itself, competitors, how people actually behave. The thinking behind the work matters too.',
   },
   {
-    title: 'Pick a path',
-    note: 'There’s usually more than one way to solve a problem. I’d rather lay out the options than pretend there’s only one.',
+    title: 'Lay out the options',
+    note: 'There’s usually more than one way to solve a problem. You get the options and my pick, with reasons.',
   },
   {
-    title: 'Ship, measure, adjust',
-    note: 'Try it, watch what happens, keep what works. Rankings are the fun part. The follow-through is the job.',
+    title: 'Ship it, then keep watching',
+    note: 'Launching is the start. See what moves, drop what doesn’t.',
   },
 ]
 
