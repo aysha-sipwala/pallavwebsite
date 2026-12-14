@@ -15,9 +15,9 @@ type Finger = { t: number; x: number; y: number; moved: number; u: number; v: nu
 const TAP_MS = 240
 const TAP_PX = 8
 const CALM_MS = 5000
-const SLEEP_MS = 12000
-/** Patience (0–100) below which the face turns intense. */
-const INTENSE_BELOW = 35
+const SLEEP_MS = 6000
+/** Patience (0–100) below which the face turns intense: a 30% drop from full. */
+const INTENSE_BELOW = 70
 /** Cursor above this height (fraction of the face, 0 = top of head) makes the face look up. */
 const LOOK_UP_V = 0.3
 
