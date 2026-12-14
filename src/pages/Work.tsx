@@ -25,14 +25,33 @@ function Section({ id, title, children, className = '' }: { id: string; title: R
   )
 }
 
+const whatsapp = socials.find((s) => s.name === 'WhatsApp')
+
+function WhatsAppButton({ children }: { children: ReactNode }) {
+  if (!whatsapp) return null
+  return (
+    <a
+      href={`${whatsapp.href}?text=${encodeURIComponent(whatsappText)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="cta inline-flex items-center gap-3 rounded-full bg-disc px-7 py-4 font-display text-[18px] font-bold text-white"
+    >
+      {children} <span aria-hidden="true">↗</span>
+    </a>
+  )
+}
+
 function Hero() {
   return (
     <section aria-labelledby="work-title" className="gutter pt-[clamp(28px,7vh,72px)] pb-[clamp(48px,9vh,96px)]">
       <h1 id="work-title" className="headline text-[clamp(44px,10.4vw,176px)] leading-[0.92] text-balance">
-        So, what do I <span className="marker">actually</span> do?
+        Website bhi chahiye, <span className="marker">rankings</span> bhi.
       </h1>
       <div className="mt-[clamp(28px,5vh,56px)] grid gap-8 md:grid-cols-[minmax(0,520px)_1fr] md:items-end">
-        <p className="text-lede text-mute">{workIntro.lede}</p>
+        <div className="flex flex-col items-start gap-6">
+          <p className="text-lede text-mute">{workIntro.lede}</p>
+          <WhatsAppButton>Tell me what you need</WhatsAppButton>
+        </div>
         <nav aria-label="On this page" className="flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
           {sections.map((s) => (
             <button key={s.id} type="button" onClick={() => jump(s.id)} className="link cursor-pointer font-display text-[15px] font-bold">
@@ -47,7 +66,7 @@ function Hero() {
 
 function Expertise() {
   return (
-    <Section id="expertise" title="A few things I’m good at.">
+    <Section id="expertise" title="Here’s what I can take off your plate.">
       <ul>
         {expertise.map((e) => (
           <li
@@ -109,7 +128,7 @@ function Experience() {
 
 function Approach() {
   return (
-    <Section id="approach" title="There’s usually more than one way to solve a problem.">
+    <Section id="approach" title="Here’s how working with me goes.">
       <ol className="max-w-[860px]">
         {approach.map((a, i) => (
           <li key={a.title} className="grid gap-x-6 gap-y-1 border-t border-line py-6 first:border-t-0 first:pt-0 sm:grid-cols-[40px_1fr]">
@@ -126,23 +145,13 @@ function Approach() {
 }
 
 function Contact() {
-  const whatsapp = socials.find((s) => s.name === 'WhatsApp')
   const linkedin = socials.find((s) => s.name === 'LinkedIn')
   return (
     <Section id="contact" title="Got something interesting cooking?">
       <div className="flex flex-col items-start gap-8">
         <p className="max-w-[44ch] text-lede text-mute">Good conversations often lead to great projects. {contactNote}</p>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-          {whatsapp && (
-            <a
-              href={`${whatsapp.href}?text=${encodeURIComponent(whatsappText)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cta inline-flex items-center gap-3 rounded-full bg-disc px-7 py-4 font-display text-[18px] font-bold text-white"
-            >
-              Message me on WhatsApp <span aria-hidden="true">↗</span>
-            </a>
-          )}
+          <WhatsAppButton>Message me on WhatsApp</WhatsAppButton>
           {linkedin && (
             <a href={linkedin.href} target="_blank" rel="noopener noreferrer" className="link font-display text-[18px] font-bold">
               or find me on LinkedIn

@@ -60,40 +60,40 @@ export const rig = {
 
 export const workIntro = {
   years: 7,
-  lede: 'I’ve spent seven years making businesses easier to find, through SEO, digital marketing and business development. I also design and build websites, and work with AI. Not everything starts with a perfect brief, and that’s usually where it gets interesting.',
+  lede: 'I build websites, AI tools and agents, and I get businesses found on Google. Seven years of SEO, digital marketing and business development sit behind all of it. If you’ve got a problem anywhere in that mix, let’s talk.',
 }
 
 /** `face` is the expression that pops up next to the skill on hover. */
 export const expertise: { title: string; blurb: string; face: FaceKey }[] = [
   {
-    title: 'SEO',
-    blurb: 'Getting your site in front of people who are already searching for what you do. Technical fixes, content, and keeping up with whatever Google changes next.',
-    face: 'l_up',
-  },
-  {
-    title: 'Digital marketing',
-    blurb: 'Working out who you’re talking to, where they spend their time and what makes them click, then testing until it works.',
+    title: 'AI',
+    blurb: 'Repetitive work eating your team’s day? I set up AI integrations and agents that take it over: replies, follow-ups, reports. Built around how your business already runs.',
     face: 'l_right',
   },
   {
-    title: 'Business development',
-    blurb: 'Finding the opportunities worth going after and starting the right conversations. A lot of it is research before the first message.',
-    face: 'base',
-  },
-  {
     title: 'Website design',
-    blurb: 'Layouts and visuals that look like your business and make it obvious what a visitor should do next.',
+    blurb: 'First impressions happen fast. I do the UI/UX so your site looks the part and points visitors to the one thing you want them to do.',
     face: 'l_left',
   },
   {
     title: 'Website development',
-    blurb: 'Building the site so it loads fast, works on a phone and can be found by search engines from day one.',
+    blurb: 'Custom websites and CRMs, built for you instead of squeezed into a template. Quick to load, easy on a phone, ready for Google from day one.',
     face: 'x_intense',
   },
   {
-    title: 'AI',
-    blurb: 'Putting AI tools to work on research, content and repetitive tasks, and being honest about where a person still does it better.',
+    title: 'SEO',
+    blurb: 'If you’re not on the first page, someone else is getting your customers. Seven years of fixing that: technical clean-up, content, and keeping up with whatever Google changes next.',
+    face: 'l_up',
+  },
+  {
+    title: 'Digital marketing',
+    blurb: 'Good website, nobody visiting? I work out who your customers are, where they spend their time and what makes them click, then run what works.',
     face: 'l_right',
+  },
+  {
+    title: 'Business development',
+    blurb: 'Some growth problems are really who-do-you-know problems. I find the opportunities worth chasing and start the conversations.',
+    face: 'base',
   },
 ]
 
@@ -104,7 +104,7 @@ export const roles: { role: string; company: string; period: string; note?: stri
 
 export const approach = [
   {
-    title: 'Start with the conversation',
+    title: 'Start with a chat',
     note: 'Most of what matters isn’t in the brief. I’d rather ask a few awkward questions early than guess.',
   },
   {
@@ -121,5 +121,5 @@ export const approach = [
   },
 ]
 
-export const contactNote = 'Tell me what you’re working on, even if the brief is still a napkin sketch.'
+export const contactNote = 'Tell me what you’re trying to build or fix, even if the brief is still a napkin sketch.'
 export const whatsappText = 'Hi Pallav, I saw your portfolio and I’ve got something I’d like to talk about.'
