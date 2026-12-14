@@ -15,6 +15,11 @@ type Finger = { t: number; x: number; y: number; moved: number; u: number; v: nu
 const TAP_MS = 240
 const TAP_PX = 8
 const CALM_MS = 5000
+const SLEEP_MS = 12000
+/** Patience (0–100) below which the face turns intense. */
+const INTENSE_BELOW = 35
+/** Cursor above this height (fraction of the face, 0 = top of head) makes the face look up. */
+const LOOK_UP_V = 0.3
 
 const load = (src: string) =>
   new Promise<HTMLImageElement | null>((resolve) => {
@@ -49,6 +54,7 @@ export default function FaceCanvas({ stageRef, discColor, onMood }: Props) {
     let face: FaceKey = 'base'
     let cursor: { x: number; y: number } | null = null
     let releasedAt = 0
+    let lastActive = performance.now()
     let lastRelease: FaceKey | null = null
     let pulls = 0
     let reported = ''
@@ -91,8 +97,21 @@ export default function FaceCanvas({ stageRef, discColor, onMood }: Props) {
       const u = (cursor.x - s.left) / s.width
       const v = (cursor.y - s.top) / s.width
       if (Math.hypot(u - rig.nose.x, v - rig.nose.y) < rig.nose.r * 1.4) return 'x_cross'
+      if (v < LOOK_UP_V) return 'l_up'
       const dx = u - 0.5
       return dx < -0.42 ? 'l_left' : dx > 0.42 ? 'l_right' : 'base'
+    }
+
+    // Resting expression: asleep if ignored, intense if patience ran out, otherwise follows the cursor.
+    const neutralFace = (): FaceKey => {
+      if (available.has('x_sleepy') && performance.now() - lastActive > SLEEP_MS) return 'x_sleepy'
+      if (available.has('x_intense') && engine && (1 - engine.flush) * 100 < INTENSE_BELOW) return 'x_intense'
+      return idleFace()
+    }
+
+    const wake = () => {
+      lastActive = performance.now()
+      if (mode === 'neutral') show(neutralFace())
     }
 
     const grabFace = (u: number, v: number): FaceKey => {
@@ -122,6 +141,7 @@ export default function FaceCanvas({ stageRef, discColor, onMood }: Props) {
     }
 
     const onDown = (e: PointerEvent) => {
+      lastActive = performance.now()
       if (!engine || fingers.size >= 4 || (e.pointerType === 'mouse' && e.button !== 0)) return
       layout()
       const p = local(e.clientX, e.clientY)
@@ -151,6 +171,7 @@ export default function FaceCanvas({ stageRef, discColor, onMood }: Props) {
       const finger = fingers.get(e.pointerId)
       if (!finger || !engine) return
       fingers.delete(e.pointerId)
+      lastActive = performance.now()
       engine.release(e.pointerId)
       if (finger.mouse) setRing(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY) === hit)
       if (fingers.size > 0) return
@@ -166,16 +187,19 @@ export default function FaceCanvas({ stageRef, discColor, onMood }: Props) {
     }
 
     const onCursor = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
+      if (e.pointerType !== 'mouse') {
+        wake()
+        return
+      }
       cursor = { x: e.clientX, y: e.clientY }
       setRing(e.clientX, e.clientY, e.target === hit)
-      if (mode === 'neutral') show(idleFace())
+      wake()
     }
 
     const onLeave = () => {
       cursor = null
       ring.dataset.on = '0'
-      if (mode === 'neutral') show(idleFace())
+      if (mode === 'neutral') show(neutralFace())
     }
 
     const onTouchStart = (e: TouchEvent) => {
@@ -213,8 +237,9 @@ export default function FaceCanvas({ stageRef, discColor, onMood }: Props) {
     const timer = window.setInterval(() => {
       if (mode === 'after' && !engine?.held && performance.now() - releasedAt >= CALM_MS) {
         mode = 'neutral'
-        show(idleFace())
       }
+      // Patience drains and recovers on its own, and sleep sets in without any events, so re-check each tick.
+      if (mode === 'neutral') show(neutralFace())
       report()
     }, 120)
 
